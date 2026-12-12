@@ -2,7 +2,7 @@
 
 **把 150 分钟留给哪些题？** 根据复习时间、知识点权重和掌握情况，在限时最高覆盖、贪心对照和最少题全覆盖之间切换。点击题名可跳转到原题。题单与算法在本地运行，只有访问原题需要联网。
 
-**双击 [index.html](index.html)** 即可使用，无需安装。Chrome 159 与 Node.js 22.22.2 通过验收。
+**下载并解压仓库后，双击 [index.html](index.html)** 即可使用，无需安装。浏览器测试使用 Chrome 159，算法测试使用 Node.js 22.22.2。
 
 ![实际题单和规划结果](docs/preview.png)
 
@@ -37,4 +37,4 @@ JSON 根对象含 `topics` 和 `questions`。知识点为 `[名称, 1至9的权�
 
 日常使用不依赖浏览器自动化。可选验收脚本需要 Chrome、Node.js 22 和 Playwright。安装 `npm install --no-save --package-lock=false playwright@1.62.1` 后执行 `node scripts/check-ui.cjs`。加 `--capture` 会更新 README 的实际截图。
 
-项目由用户提出数据结构课程大作业需求并选择实施方向。OpenAI Codex 参与方案设计、代码、验证、截图和本说明编写。学生的独立检查、修改与反思还需按实际完成情况记录。当前为本地可运行版本。
+OpenAI Codex 参与了题目覆盖模型、规划算法的设计与实现，也协助编写测试、生成截图和整理文档。
