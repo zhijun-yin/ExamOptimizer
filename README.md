@@ -37,4 +37,4 @@ JSON 根对象含 `topics` 和 `questions`。知识点为 `[名称, 1至9的权�
 
 日常使用不依赖浏览器自动化。可选验收脚本需要 Chrome、Node.js 22 和 Playwright。安装 `npm install --no-save --package-lock=false playwright@1.62.1` 后执行 `node scripts/check-ui.cjs`。加 `--capture` 会更新 README 的实际截图。
 
-OpenAI Codex 参与了题目覆盖模型、规划算法的设计与实现，也协助编写测试、生成截图和整理文档。
+OpenAI 编程智能体 参与了题目覆盖模型、规划算法的设计与实现，也协助编写测试、生成截图和整理文档。
