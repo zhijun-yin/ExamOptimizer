@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+node_modules/
+tmp/
+build/
+out/
+*.exe
+*.o
+local/

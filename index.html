@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamOptimizer · 刷题计划</title>
+<link rel="stylesheet" href="src/theme.css">
+<script defer src="src/bank.js"></script><script defer src="src/solver.js"></script><script defer src="src/app.js"></script>
+<header><div class="bar bound">
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect rx="10" width="36" height="36" fill="#156252"/><path d="M8 10h8l2 3h10v13H8Z" fill="#def8ae"/><path d="m13 19 3 3 7-7" stroke="#12604c" stroke-width="2.4" stroke-linejoin="round"/></svg>ExamOptimizer</div>
+ <div class="tools"><button id="bankBtn">题库管理</button><button id="undo" disabled>↶ 撤销</button><button id="export" class="primary">↓ 导出计划</button></div>
+</div></header>
+<main class="bound">
+ <div class="intro"><div><h1>今天先刷哪几题？</h1><p id="subtitle"></p></div><button id="reset">重置进度</button></div>
+ <div class="grid">
+  <aside>
+   <section><div class="row"><h2>可用时间</h2><label><input id="minutes" type="number" min="0" max="48000" value="150" aria-label="分钟数"> 分钟</label></div>
+    <input type="range" id="slider" min="0" max="360" step="5" value="150" aria-label="时间预算">
+    <div class="choices" id="shortcuts"><button>60</button><button>90</button><button>120</button><button>180</button><button>240</button></div>
+   </section>
+   <section class="topicCard"><div class="row"><h2>知识点偏好</h2><small id="known"></small></div>
+    <p class="tip">勾选已掌握的知识点。数字越大，复习优先级越高。</p>
+    <div class="row legend"><span>已掌握　 /　 知识点</span><span>权重 1–9</span></div>
+    <div id="topics"></div>
+   </section>
+  </aside>
+  <div>
+    <div class="modes" id="modes"><button data-key="exact">限时最优</button><button data-key="greedy">贪心对照</button><button data-key="cover">最少题全覆盖</button></div>
+    <section class="hero">
+      <div class="ring" id="ring"><div><b id="percent"></b><span>加权覆盖率</span></div></div>
+      <div class="summary"><div class="totals" id="stats"></div><p id="comparison"></p></div>
+    </section>
+    <div id="message" role="status"></div>
+    <div class="row heading"><h2>练习顺序</h2><small>按先修关系建议排序 · 用时为估算</small></div>
+    <section id="list"></section>
+    <section id="details"><h2>还没覆盖的知识点</h2><p id="gaps"></p>
+    <details><summary>先修关系和计算方法</summary><div id="method"></div></details></section>
+  </div>
+ </div>
+ <footer id="saveStatus"></footer>
+</main>
+<dialog id="editor"><div class="row"><h2>题库管理</h2><button id="close">关闭</button></div>
+ <p>修改题目用时后点击保存。导入新题库会重置当前进度，可撤销。</p>
+ <div class="tools"><button id="load">导入 JSON</button><button id="download">导出题库</button><button id="default">恢复课程题库</button><input id="file" type="file" accept=".json" hidden></div>
+ <div id="questions"></div><div class="row"><small id="editorStatus"></small><button class="primary" id="saveBank">保存用时</button></div>
+</dialog>
+</html>
